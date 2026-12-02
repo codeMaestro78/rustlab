@@ -18,11 +18,6 @@ impl Rectangle {
     }
 }
 
-impl  RectangleAssosciate {
-    
-
-}
-
 fn main() {
     let rect = Rectangle {
         width: 30,

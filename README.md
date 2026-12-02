@@ -2,6 +2,9 @@
 
 A personal learning workspace for **Rust from the beginning**, **data structures and algorithms**, and **projects built in Rust**. Learn a concept, experiment with it, solve a problem, and use it in a project. This is a work in progress: exercises are intended to be completed by the learner.
 
+For hands-on debugging practice, start with [RustForge](https://github.com/codeMaestro78/RustHunt),
+a separate Cargo workspace.
+
 ## Start here
 
 1. Install the stable toolchain using the [official Rust installation guide](https://www.rust-lang.org/tools/install). The workspace uses the Rust 2024 edition; use Rust 1.85 or newer.
@@ -10,7 +13,7 @@ A personal learning workspace for **Rust from the beginning**, **data structures
    ```sh
    rustc --version
    cargo --version
-   cargo run -p exercises_learn
+   cargo run -p exercises_learn --bin ownership
    ```
 
 3. Read the [learning roadmap](ROADMAP.md), pick one topic, and try the related [Rustlings](https://rustlings.rust-lang.org/) exercises alongside [The Rust Book](https://doc.rust-lang.org/book/).
@@ -34,12 +37,12 @@ rustlab/
 
 | Track | Start | Current state |
 | --- | --- | --- |
-| Rust concepts | [playground](exercises_learn/src/main.rs) | Ownership and `String` experiments |
-| DSA | [DSA library](crates/dsa/src/lib.rs) | Brute-force two-sum with tests; more structures to come |
+| Rust concepts | [playground](exercises_learn/src/bin) | Ownership and `String` experiments |
+| DSA | [DSA library](crates/dsa/src/lib.rs) | Two-sum and single-transaction stock profit with tests |
 | Projects | [RESP library](crates/resp/src/lib.rs) | Encoder is an exercise; its [tests](crates/resp/tests/encode.rs) describe the expected API and currently do not compile |
 | Reflection | [Day 1](notes/day-01.md) | Exercise brief and prompts |
 
-Workspace-wide tests will fail until the RESP exercise is completed. Work on one package at a time; `cargo run -p exercises_learn` does not require the other packages to compile. See the [practice guide](guides/PRACTICE.md) for a repeatable workflow and where new work belongs.
+Workspace-wide tests will fail until the RESP exercise is completed. Work on one package at a time; `cargo run -p exercises_learn --bin ownership` does not require the other packages to compile. See the [practice guide](guides/PRACTICE.md) for a repeatable workflow and where new work belongs.
 
 ## Rustlings
 
@@ -57,8 +60,8 @@ Run Cargo commands from the workspace root unless noted. `-p NAME` selects a wor
 | `cargo init` | Initialize a package in an existing directory. |
 | `cargo check -p exercises_learn` | Quickly check a package without producing a runnable binary. |
 | `cargo build` / `cargo build --release` | Build the default workspace members in debug / optimized release mode. |
-| `cargo run -p exercises_learn` | Build and run the concept playground. |
-| `cargo run -p exercises_learn -- arg` | Pass an argument to the program after `--`. |
+| `cargo run -p exercises_learn --bin ownership` | Build and run the concept playground. |
+| `cargo run -p exercises_learn --bin ownership -- arg` | Pass an argument to the program after `--`. |
 | `cargo test -p resp` | Run one package's tests; this is the RESP exercise's starting red state. |
 | `cargo test --workspace` | Run tests across the workspace once exercises compile. |
 | `cargo test -p resp simple_string` | Run tests matching a name; add `-- --nocapture` to show test output. |

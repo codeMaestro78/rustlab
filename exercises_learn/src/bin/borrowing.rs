@@ -108,7 +108,7 @@ fn main() {
     let name = String::from("Devarshi");
     print_name(&name);
 
-    println!("The original main string: {}", &name);
+    println!("The original main string: {name}");
 
     // Mutable borrowing
     let mut s1 = String::from("Hello");
@@ -137,4 +137,3 @@ fn print_name(s: &String) {
 fn mut_update_string(s: &mut String) {
     s.push_str(", Rust");
 }
-

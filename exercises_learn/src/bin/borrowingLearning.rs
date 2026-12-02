@@ -24,6 +24,9 @@ fn main() {
     println!("Invetory value: {}", invetory_value);
 }
 
+
+
+
 fn product_display(product: &Product) {
     println!("Product name: {}", product.name);
     println!("Price of the {} is {}", product.name, product.price);

@@ -6,7 +6,7 @@ Choose one concept and define a small outcome. Read the relevant Book section, t
 
 ## Where to put things
 
-- `exercises_learn/src/main.rs`: current scratch program. As examples grow, consider named examples under `exercises_learn/examples/`; run one with `cargo run -p exercises_learn --example NAME`.
+- `exercises_learn/src/bin/`: runnable programs organized by concept. Run a program with `cargo run -p exercises_learn --bin NAME`.
 - `crates/dsa/src/`: one clearly named module per topic or structure, with unit tests; integration tests can go in `crates/dsa/tests/`.
 - `crates/resp/`: protocol project and its integration tests. Keep the provided tests as the exercise contract.
 - `notes/`: dated learning logs and exercise briefs. Copy [TEMPLATE.md](../notes/TEMPLATE.md) for a new session.

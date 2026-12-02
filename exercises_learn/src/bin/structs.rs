@@ -6,12 +6,10 @@ struct User {
 }
 
 fn main() {
-    let mut users = User {
-        active: true,
-        name: String::from("Devarshilalani"),
-        email: String::from("devarshi@gmail.com"),
-        sign_in_count: 5,
-    };
+    let mut users = build_user(
+        String::from("devarshi@gmail.com"),
+        String::from("Devarshilalani"),
+    );
     users.email = String::from("devarshi.lalani78@gmail.com");
     println!("{}", users.email);
 
@@ -34,13 +32,18 @@ fn main() {
         sign_in_count: users.sign_in_count,
     };
 
+    println!(
+        "{} <{}>, active: {}, sign-ins: {}",
+        user3.name, user3.email, user3.active, user3.sign_in_count
+    );
+
     println!("____________________________TUPLE STRUCTS____________________________");
 
     let black = Color(0, 0, 0);
     let origin = Point(0, 0, 0);
 
-    println!("Black :- {}", black.0);
-    println!("origin :- {}", origin.0);
+    println!("Black: ({}, {}, {})", black.0, black.1, black.2);
+    println!("Origin: ({}, {}, {})", origin.0, origin.1, origin.2);
 }
 
 // 4. Field init shorthand
