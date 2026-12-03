@@ -11,5 +11,9 @@ name = "exercises_learn"
 version = "0.1.0"
 
 [[package]]
+name = "mini-redis"
+version = "0.1.0"
+
+[[package]]
 name = "resp"
 version = "0.1.0"
