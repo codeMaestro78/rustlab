@@ -1,15 +1,20 @@
 //  This is where we are going to create the mini redis
-
+// #[derive(Serialize, Deserialize)] is a macro.
+// It auto-generates code that converts your struct to JSON and back.
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
+use std::fs;
+use std::path::Path;
 
 #[derive(Debug)]
 enum Command {
     Set { key: String, value: String },
     Get { key: String },
     Del { key: String },
+    Key,
     Exit,
 }
-
+#[derive(Serialize, Deserialize)]
 struct Store {
     map: HashMap<String, String>,
 }
@@ -19,6 +24,34 @@ impl Store {
         Self {
             map: HashMap::new(),
         }
+    }
+
+    fn load() -> Self {
+        //  if file doesn't exist , this is the first run , Start empty.
+
+        if !Path::new("miniredis.json").exists() {
+            return Self::new();
+        }
+
+        match fs::read_to_string("miniredis.json") {
+            Ok(json) => match serde_json::from_str::<HashMap<String, String>>(&json) {
+                Ok(map) => Self { map },
+                Err(_) => {
+                    // File is corrupted. Don't crash, start empty but warn.
+                    println!("WARN: miniredis.json is corrupted, starting empty");
+                    Self::new()
+                }
+            },
+            Err(_) => Self::new(),
+        }
+    }
+
+    fn save(&self) -> Result<(), String> {
+        let json = serde_json::to_string(&self.map).map_err(|e| e.to_string())?;
+
+        fs::write("miniredis.json", json).map_err(|e| e.to_string())?;
+
+        Ok(())
     }
 
     fn exucute(&mut self, cmd: Command) -> String {
@@ -35,6 +68,7 @@ impl Store {
                     "0".to_string()
                 }
             }
+            Command::Key => self.map.keys().cloned().collect::<Vec<String>>().join(" "),
             Command::Exit => "BYE".to_string(),
         }
     }
@@ -60,6 +94,8 @@ fn parse(line: &str) -> Result<Command, String> {
             Ok(Command::Del { key })
         }
 
+        "KEYS" => Ok(Command::Key),
+
         "EXIT" | "QUIT" => Ok(Command::Exit),
         _ => Err(format!("unknown command: {}", cmd_word)),
     }
@@ -68,7 +104,7 @@ fn parse(line: &str) -> Result<Command, String> {
 use std::io::{self, Write};
 
 fn main() {
-    let mut store = Store::new();
+    let mut store = Store::load();
 
     loop {
         print!("> ");
@@ -86,6 +122,9 @@ fn main() {
 
         match parse(line) {
             Ok(Command::Exit) => {
+                if let Err(e) = store.save() {
+                    println!("ERR failed to save: {}", e);
+                }
                 println!("BYE");
                 break;
             }
