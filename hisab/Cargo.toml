@@ -1,0 +1,6 @@
+[package]
+name = "hisab"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
