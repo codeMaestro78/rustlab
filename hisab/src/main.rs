@@ -178,7 +178,67 @@ fn parse_command(input: &str) -> Command {
 }
 
 fn main() {
-    println!("Hisab has been started");
+    let mut store = Store::new();
+    println!("Hisab - type help");
+
+    loop {
+        print!("> ");
+        let _ = io::stdout().flush();
+
+        let mut input = String::new();
+        let n = io::stdin().read_line(&mut input).unwrap_or(0);
+        if n == 0 {
+            break;
+        }
+        if input.trim().is_empty() {
+            continue;
+        }
+
+        match parse_command(&input) {
+            Command::Add {
+                amount,
+                category,
+                note,
+            } => {
+                let id = store.add(amount, category, note);
+                println!("Added #{}", id);
+            }
+            Command::List { filter } => {
+                for e in &store.expenses {
+                    if filter.is_none() || filter == Some(e.category) {
+                        println!("#{}  {:.2}  {:?}  {}", e.id, e.amount, e.category, e.note);
+                    }
+                }
+            }
+
+            Command::Total { filter } => {
+                let sum = store.total(filter);
+                println!("Total: {:.2}", sum);
+            }
+            Command::Delete { id } => {
+                if store.delete(id) {
+                    println!("Deleted #{}", id);
+                } else {
+                    println!("Not found #{}", id);
+                }
+            }
+            Command::Help => {
+                println!("add <amount> <category> <note>");
+                println!("list [category]");
+                println!("total [category]");
+                println!("delete <id>");
+                println!("help");
+                println!("exit");
+            }
+            Command::Exit => {
+                println!("Bye");
+                break;
+            }
+            Command::Unknown => {
+                println!("Unknown command, type help");
+            }
+        }
+    }
 }
 
 #[cfg(test)]
