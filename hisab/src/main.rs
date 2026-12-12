@@ -337,4 +337,32 @@ mod tests {
         assert_eq!(e.category, Category::Food);
         assert_eq!(e.note, "lunch");
     }
+
+    #[test]
+    fn store_add_assigns_ids() {
+        let mut store = Store::new();
+        let id1 = store.add(250.0, Category::Food, "lunch".to_string());
+        let id2 = store.add(100.0, Category::Travel, "metro".to_string());
+        assert_eq!(id1, 1);
+        assert_eq!(id2, 2);
+        assert_eq!(store.expenses.len(), 2);
+    }
+
+    #[test]
+    fn store_total_with_and_without_filter() {
+        let mut store = Store::new();
+        store.add(250.0, Category::Food, "lunch".to_string());
+        store.add(1200.0, Category::Travel, "metro".to_string());
+        assert_eq!(store.total(None), 1450.0);
+        assert_eq!(store.total(Some(Category::Food)), 250.0);
+    }
+
+    #[test]
+    fn store_delete() {
+        let mut store = Store::new();
+        store.add(250.0, Category::Food, "lunch".to_string());
+        assert_eq!(store.delete(1), true);
+        assert_eq!(store.delete(1), false);
+        assert_eq!(store.total(None), 0.0);
+    }
 }
